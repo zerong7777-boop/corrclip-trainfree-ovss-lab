@@ -1,0 +1,28 @@
+# Existing PyTorch / project ignores
+*.pt
+*.pth
+/data/
+*.tmp
+*.bak
+*.swp
+logs/
+log.txt
+*.idea/
+*.gradio/
+__pycache__/
+*.pyc
+venv/
+.env/
+*work_dirs/
+*work_logs/
+Thumbs.db
+.DS_Store
+*/visual
+111.txt
+results.xlsx
+
+# Public repo cleanup
+.cache/
+docs/ai/
+downloads/
+*.zip
