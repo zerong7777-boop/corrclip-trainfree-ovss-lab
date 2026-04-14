@@ -81,56 +81,25 @@ This is a strict train-free method. No new trainable parameters are introduced.
 
 ![Mechanism](assets/figures/person_mechanism.png)
 
-### Class-Level IoU Delta
+### Per-Class Delta
 
-![Class IoU Delta](assets/figures/class_iou_delta_all.png)
+![Class Delta](assets/figures/class_iou_delta_all.png)
 
 ### Caseboard
 
 ![Caseboard](assets/figures/caseboard.png)
 
-## Repository Scope
-
-This public repository keeps:
-
-- core CorrCLIP modifications
-- key experiment configs
-- visualization scripts
-- selected figures for README presentation
-
-This public repository intentionally does **not** keep:
-
-- `.cache/`
-- `work_dirs/`
-- customer delivery packages
-- internal `docs/ai/` handoff records
-- large raw artifacts and transient experiment outputs
-
 ## Environment
 
-Recommended environment:
+Recommended:
 
-- Python `3.10`
-- PyTorch `2.1.2`
-- `mmengine==0.10.7`
-- `mmcv==2.1.0`
-- `mmsegmentation==1.2.2`
+- Linux / Ubuntu
+- NVIDIA GPU
+- Python 3.10
 
-Minimal dependency setup:
+Windows CPU is supported only as a feasibility path. Full formal evaluation is recommended on GPU.
 
-```bash
-conda create -n corrclip python=3.10 -y
-conda activate corrclip
-
-pip install torch==2.1.2 torchvision==0.16.2 torchaudio==2.1.2 --index-url https://download.pytorch.org/whl/cu121
-pip install -U openmim
-mim install mmengine==0.10.7
-mim install mmcv==2.1.0
-pip install mmsegmentation==1.2.2
-pip install -r requirements.txt
-```
-
-## Evaluation
+## Minimal Evaluation Commands
 
 ### Official Reproduced Baseline
 
@@ -146,26 +115,39 @@ python eval.py \
   --cfg-options model.mask_generator=eomt model.prob_thd=0.15
 ```
 
-## Included Utilities
+## Repository Scope
 
-- `mca_visualize_voc.py`: representative qualitative and mechanism visualization
-- `mca_visualize_voc_all.py`: full VOC21 qualitative/mechanism export
-- `plot_voc_class_iou.py`: class-wise IoU delta plots and tables
+This public repository includes:
 
-## Notes On Scope
+- the reproduced CorrCLIP workspace used in this project
+- train-free extension configs and implementation code
+- visualization and analysis scripts
+- representative figures used in reporting
 
-This repository is not presented as a clean-room rewrite of CorrCLIP. It is a publicized train-free research-and-engineering workspace built from the official CorrCLIP base, focused on:
+It excludes internal delivery packages, private experiment handoff notes, large runtime caches, and customer-only artifacts.
 
-- reproduction
-- method exploration
-- ablation tracking
-- visualization
-- practical delivery
+## License
+
+The repository root uses the MIT license for the original glue code, engineering scripts, documentation, and public packaging work added in this project.
+
+Included upstream or third-party components keep their own licenses:
+
+- `CropFormer/` -> see `CropFormer/LICENSE`
+- `eomt/` -> see `eomt/LICENSE`
+- `third_party/dino-main/` -> see `third_party/dino-main/LICENSE`
+
+See `THIRD_PARTY_NOTICES.md` for a concise licensing map before redistribution or reuse.
+
+## Release Notes
+
+The first public repository release summary is documented in `RELEASE_NOTES.md`.
 
 ## Acknowledgement
 
-This work is built on top of the official CorrCLIP project and also depends on upstream components such as DINO, SAM2, EoMT, and OpenMMLab tools.
+This workspace builds on top of the official CorrCLIP implementation and reuses upstream components where needed:
 
-Please also see the original CorrCLIP repository:
-
-- https://github.com/zdk258/CorrCLIP
+- CorrCLIP
+- EoMT
+- SAM2
+- DINO / DINOv2
+- CropFormer / EntitySeg related code paths
