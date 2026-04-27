@@ -89,6 +89,35 @@ This is a strict train-free method. No new trainable parameters are introduced.
 
 ![Caseboard](assets/figures/caseboard.png)
 
+## Gradio Demo
+
+This repository also includes a lightweight Chinese Gradio demo for single-image segmentation. It keeps the same train-free system-best route used in evaluation:
+
+```bash
+python demo_gradio_eomt.py --host 0.0.0.0 --port 7860
+```
+
+Route:
+
+- config: `configs/cfg_voc21.py`
+- mask generator: `eomt`
+- probability threshold: `0.15`
+- training: none
+
+The page accepts one uploaded image and returns the original image, semantic mask, final segmentation result, and predicted class list. See `GRADIO_EOMT_DEMO_RUN.md` for background startup, stopping, and SSH tunnel access commands.
+
+### Demo Page
+
+![Gradio Home](assets/gradio/gradio_home_zh.png)
+
+### Demo Result
+
+![Gradio Result](assets/gradio/gradio_result_example.png)
+
+### Segmentation Result
+
+![Segmentation Result](assets/gradio/gradio_segmentation_result_focus.png)
+
 ## Environment
 
 Recommended:
